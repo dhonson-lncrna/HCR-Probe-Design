@@ -168,9 +168,9 @@ def add_amplifiers(probe_list, barcode, txpt_id, json_file='HCRv3_initiators.jso
 
     out_dict = defaultdict(list)
     for i, v in enumerate(outprobes):
-        for j, w in enumerate(v):
-            out_dict['Name'].append(f'{txpt_id}_{i}-{j}')
-            out_dict['Sequence'].append(w)
+        out_dict['Name'].append(f'{txpt_id}_{i}')
+        out_dict['Sequence 1'].append(v[0])
+        out_dict['Sequence 2'].append(v[1])
 
     return pl.DataFrame(out_dict)
 
@@ -186,8 +186,8 @@ def generate_probes(txpt_id, fasta, barcode,
 
     final = add_amplifiers(candidates, barcode, txpt_id, json_file=json_file)
 
-    out_file = f'{txpt_id}_hcrv3Probes.csv'
-    final.write_csv(out_file)
+    out_file = f'{txpt_id}_hcrv3Probes.xlsx'
+    final.write_excel(out_file)
     print(f"Done — {len(final)} probes written to {out_file}")
     return final
 
