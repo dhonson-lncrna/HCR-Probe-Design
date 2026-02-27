@@ -1,3 +1,7 @@
+# Output files
+*_hcrv3Probes.xlsx
+*_hcrv3Probes.csv
+
 # Byte-compiled / optimized / DLL files
 __pycache__/
 *.py[codz]
